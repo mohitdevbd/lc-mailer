@@ -106,7 +106,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               required
               value={formData.companyName}
               onChange={(e) => handleChange('companyName', e.target.value)}
-              placeholder="e.g. Demo Textile Ltd."
+              placeholder="e.g. Sample Textile Ltd."
               className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
             />
           </div>

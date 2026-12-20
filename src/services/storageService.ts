@@ -6,12 +6,12 @@ const SAVED_TEMPLATES_KEY = 'lc_gen_saved_templates_v1';
 
 export const DEFAULT_SETTINGS: UserSettings = {
   userName: 'Alex',
-  companyName: 'Demo Textile Ltd.',
+  companyName: 'Sample Textile Ltd.',
   department: 'Commercial Department',
   emailSignature: `Best regards,
 Alex
 Commercial Department
-Demo Textile Ltd.`,
+Sample Textile Ltd.`,
   defaultCurrency: 'USD',
   defaultChargeLimit: '120',
   defaultOutputType: 'email',
@@ -21,7 +21,7 @@ Demo Textile Ltd.`,
 export const storageService = {
   getSettings(): UserSettings {
     try {
-      const data = localStorage.getItem('portfolio-demo:'+SETTINGS_KEY);
+      const data = localStorage.getItem('portfolio-sample:'+SETTINGS_KEY);
       if (!data) return DEFAULT_SETTINGS;
       return { ...DEFAULT_SETTINGS, ...JSON.parse(data) };
     } catch {
@@ -31,7 +31,7 @@ export const storageService = {
 
   saveSettings(settings: UserSettings): void {
     try {
-      localStorage.setItem('portfolio-demo:'+SETTINGS_KEY, JSON.stringify(settings));
+      localStorage.setItem('portfolio-sample:'+SETTINGS_KEY, JSON.stringify(settings));
     } catch (e) {
       console.error('Failed to save settings to localStorage', e);
     }
@@ -39,7 +39,7 @@ export const storageService = {
 
   getHistory(): HistoryItem[] {
     try {
-      const data = localStorage.getItem('portfolio-demo:'+HISTORY_KEY);
+      const data = localStorage.getItem('portfolio-sample:'+HISTORY_KEY);
       return data ? JSON.parse(data) : [];
     } catch {
       return [];
@@ -56,7 +56,7 @@ export const storageService = {
       const existing = this.getHistory();
       // Keep most recent 50
       const updated = [newItem, ...existing.filter(h => h.lcNumber !== item.lcNumber || h.outputType !== item.outputType || h.body !== item.body)].slice(0, 50);
-      localStorage.setItem('portfolio-demo:'+HISTORY_KEY, JSON.stringify(updated));
+      localStorage.setItem('portfolio-sample:'+HISTORY_KEY, JSON.stringify(updated));
     } catch (e) {
       console.error('Failed to append to history', e);
     }
@@ -67,7 +67,7 @@ export const storageService = {
     try {
       const existing = this.getHistory();
       const updated = existing.filter(item => item.id !== id);
-      localStorage.setItem('portfolio-demo:'+HISTORY_KEY, JSON.stringify(updated));
+      localStorage.setItem('portfolio-sample:'+HISTORY_KEY, JSON.stringify(updated));
     } catch (e) {
       console.error('Failed to delete history item', e);
     }
@@ -75,7 +75,7 @@ export const storageService = {
 
   clearHistory(): void {
     try {
-      localStorage.removeItem('portfolio-demo:'+HISTORY_KEY);
+      localStorage.removeItem('portfolio-sample:'+HISTORY_KEY);
     } catch (e) {
       console.error('Failed to clear history', e);
     }
@@ -83,7 +83,7 @@ export const storageService = {
 
   getSavedTemplates(): SavedTemplate[] {
     try {
-      const data = localStorage.getItem('portfolio-demo:'+SAVED_TEMPLATES_KEY);
+      const data = localStorage.getItem('portfolio-sample:'+SAVED_TEMPLATES_KEY);
       if (!data) {
         // Return initial sample template
         return [
@@ -119,7 +119,7 @@ export const storageService = {
     try {
       const existing = this.getSavedTemplates();
       const updated = [newTemplate, ...existing];
-      localStorage.setItem('portfolio-demo:'+SAVED_TEMPLATES_KEY, JSON.stringify(updated));
+      localStorage.setItem('portfolio-sample:'+SAVED_TEMPLATES_KEY, JSON.stringify(updated));
     } catch (e) {
       console.error('Failed to save template', e);
     }
@@ -130,7 +130,7 @@ export const storageService = {
     try {
       const existing = this.getSavedTemplates();
       const updated = existing.filter(tpl => tpl.id !== id);
-      localStorage.setItem('portfolio-demo:'+SAVED_TEMPLATES_KEY, JSON.stringify(updated));
+      localStorage.setItem('portfolio-sample:'+SAVED_TEMPLATES_KEY, JSON.stringify(updated));
     } catch (e) {
       console.error('Failed to delete template', e);
     }

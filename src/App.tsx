@@ -459,7 +459,7 @@ export function App() {
                 className="font-semibold text-indigo-600 hover:text-indigo-800 hover:underline transition-colors"
                 title="View LinkedIn Profile"
               >
-                Demo Studio
+                Sample Studio
               </a>
             </span>
             <span className="text-slate-300 hidden sm:inline">|</span>

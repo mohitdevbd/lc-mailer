@@ -450,7 +450,7 @@ export const DynamicFields: React.FC<DynamicFieldsProps> = ({
                 type="text"
                 value={details.correctBeneficiaryName || ''}
                 onChange={(e) => onChange('correctBeneficiaryName', e.target.value)}
-                placeholder="e.g. Demo Textile Ltd."
+                placeholder="e.g. Sample Textile Ltd."
                 className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-hidden focus:ring-1 focus:ring-blue-500 bg-white font-medium"
               />
             </div>
